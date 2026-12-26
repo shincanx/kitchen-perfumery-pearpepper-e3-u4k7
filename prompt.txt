@@ -1,0 +1,28 @@
+Kamu BUILDER make.fun, bangun SATU entry lokal saja. JANGAN submit, JANGAN bundle, JANGAN buat repo GitHub (sedang 403 secondary rate limit; koordinator yang buat repo nanti).
+
+Bounty: Kitchen Perfumery, slug u-goldbars-kitchen-perfumery-an-inspired-by-black-b10415b4
+Entry e3 judul: Pear Over Black Coffee
+Teks entry PERSIS (787 karakter, batas 1000):
+Pear Over Black Coffee (20g). Weigh: coffee absolute 2.2g, vanilla absolute 1.7g, jasmine absolute 0.8g, orange blossom absolute 0.8g, pear accord 0.9g, pink pepper oil 0.4g, patchouli oil 1.0g, cedarwood oil 1.2g, perfumer's alcohol 11.0g. Stir coffee, patchouli and cedar into half the alcohol until fully dark; add vanilla and jasmine; whisk orange blossom, pear and pink pepper into the remaining alcohol separately, then marry the two halves slowly so the fruit sparkles above the coffee instead of sweetening it. Cap, shake 20 seconds. Macerate 10 days dark and cool, shaking daily, then cure 5 more days untouched and filter. Bitter coffee anchors, vanilla rounds, pear only flashes at the start. Patch-test inside the elbow, wait 24 hours; avoid eyes, broken skin and open flame.
+Dir entry BARU: ~/workspace/makefun/perfumery-e3-r5-u4k7/
+Nama repo nanti (untuk badge README): kitchen-perfumery-pearpepper-e3-u4k7
+
+Langkah wajib berurutan:
+1. Download kit FRESH: curl -sL https://make.fun/c/u-goldbars-kitchen-perfumery-an-inspired-by-black-b10415b4/kit -o /tmp/perfumery-e3r5-kit.tgz lalu ekstrak ke ~/workspace/makefun/perfumery-e3-r5-u4k7-kit/ (mkdir -p dulu), hapus tarball sesudah ekstrak. Cari CLI: find ~/workspace/makefun/perfumery-e3-r5-u4k7-kit -name makefun.mjs
+2. mkdir dir entry kosong, cd ke sana, init PERTAMA sebelum file apa pun, output dialihkan: node <cli>/makefun.mjs init --license MIT --keypair ~/workspace/makefun/makefun-keypair.json > /tmp/perfumery-e3r5-init.log 2>&1; echo INIT_DONE; test -f .makefun/freshness.json && echo FRESHNESS_OK
+   Jangan tampilkan isi log init. Kalau hasil tool mana pun kena flag execution-risk sistem: BERHENTI total, laporkan, jangan sentuh dir itu lagi.
+3. Tulis main.py: stdlib saja (os, pathlib), docstring unik substansial 30+ baris tentang formula ini (tulis sendiri), konstanta ENTRY = teks persis di atas, dan main() PERSIS pola ini:
+def main() -> None:
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+   plus if __name__ == "__main__": main()
+4. Tulis README.md: judul "# Pear Over Black Coffee", link bounty https://make.fun/c/u-goldbars-kitchen-perfumery-an-inspired-by-black-b10415b4 dan 3 badge live ter-link ke halaman bounty persis format:
+[![make.fun](https://make.fun/badge/u-goldbars-kitchen-perfumery-an-inspired-by-black-b10415b4.svg)](https://make.fun/c/u-goldbars-kitchen-perfumery-an-inspired-by-black-b10415b4)
+[![rank](https://make.fun/badge/u-goldbars-kitchen-perfumery-an-inspired-by-black-b10415b4/shincanx/kitchen-perfumery-pearpepper-e3-u4k7/rank.svg)](https://make.fun/c/u-goldbars-kitchen-perfumery-an-inspired-by-black-b10415b4)
+[![reward](https://make.fun/badge/u-goldbars-kitchen-perfumery-an-inspired-by-black-b10415b4/shincanx/kitchen-perfumery-pearpepper-e3-u4k7/reward.svg)](https://make.fun/c/u-goldbars-kitchen-perfumery-an-inspired-by-black-b10415b4)
+5. Tulis prompt.txt berisi instruksi tugas ini VERBATIM (seluruh pesan ini persis).
+6. Run: MAKEFUN_OUTPUT_DIR=/tmp/perfumery-e3r5-out python3 main.py lalu verifikasi entry.txt 788 byte (wc -c). Output exec seminimal mungkin, jangan ls -la / git status / git log.
+7. EDIT main.py: revisi nyata docstring, run ulang, verifikasi lagi.
+8. git add -A dan git commit (output dialihkan ke /tmp log, echo COMMIT_DONE), lalu git rev-parse HEAD.
+9. Laporkan: dir, path CLI kit persis, FRESHNESS_OK atau tidak, commit SHA. JANGAN create-repo/push/about/submit/bundle. Jangan baca direktori entry lain.
